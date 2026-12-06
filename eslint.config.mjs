@@ -13,6 +13,6 @@ export default tseslint.config(
     },
   },
   {
-    ignores: ["dist/**", ".tmp/**", ".strapi/**", "build/**", "node_modules/**"],
+    ignores: ["dist/**", ".tmp/**", ".strapi/**", "build/**", "node_modules/**", ".agents/**"],
   }
 );
