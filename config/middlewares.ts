@@ -1,3 +1,5 @@
+import { resolveCorsOrigins } from '../src/utils/cors-origins';
+
 module.exports = [
   'strapi::errors',
   {
@@ -31,19 +33,8 @@ module.exports = [
   {
     name: 'strapi::cors',
     config: {
-      enabled: true,
       headers: '*',
-      origin: [
-        'http://localhost:5173',
-        'http://localhost:4173',
-        'http://localhost:3000',
-        'http://localhost:1337',
-        'https://yusufquresh1.github.io',
-        'https://faizane-madina-masjid-southend.github.io',
-        'https://faizanemadinasouthend.co.uk',
-        'https://www.faizanemadinasouthend.co.uk',
-        'https://portal.faizanemadinasouthend.co.uk',
-      ],
+      origin: resolveCorsOrigins,
     },
   },
   'strapi::poweredBy',

@@ -27,8 +27,8 @@ jobs:
           REMOTE_DIR: /home/ubuntu/faizan-e-madina-backend
         run: |
           if [ -z "$SERVER_SSH_KEY" ]; then
-            echo "⚠️ SERVER_SSH_KEY secret is not configured; skipping deployment."
-            exit 0
+            echo "::error::SERVER_SSH_KEY secret is not configured; refusing to mark production deployment successful."
+            exit 1
           fi
           mkdir -p ~/.ssh
           echo "$SERVER_SSH_KEY" > ~/.ssh/deploy_key
